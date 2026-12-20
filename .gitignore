@@ -3,3 +3,5 @@ node_modules
 .venv
 dist
 data.json
+__pycache__/
+.pytest_cache/
