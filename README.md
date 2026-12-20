@@ -1,4 +1,4 @@
-# सोने से पहले · Sone Se Pehle
+# Just Before You Slepp- सोने से पहले · Sone Se Pehle
 
 **Winter Hacks 2026 (WeMakeDevs x AWS Builder Center).**
 A student in a city links their family back home. On very cold nights a Telegram bot asks the parent 3–4 button questions in Hindi *before they sleep*. Fixed safety rules give **GREEN / AMBER / RED**. The student sees it live on a web dashboard and gets an alert if it is RED, or if the parent does not confirm in the morning.
