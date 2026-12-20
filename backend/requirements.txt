@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+httpx
+boto3
+python-dotenv
+pydantic
+tzdata
+mangum
+strands-agents[openai]

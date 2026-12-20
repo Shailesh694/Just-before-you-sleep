@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सोने से पहले · Sone Se Pehle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#0B1220;--surface:#121C33;--surface2:#1A2745;--border:#2A3A63;--text:#F2F5FB;--muted:#A3B2D1;
+--ember:#FF8A3D;--ember2:#E5681A;--green:#2EC27E;--amber:#F5B027;--red:#FF4D4F;--gray:#6B7BA0;--focus:#7CC4FF}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--text);font:16px/1.7 "Noto Sans Devanagari",Inter,system-ui,sans-serif;background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.logo{font-weight:700;font-size:18px}.logo span{color:var(--ember)}
+main{max-width:1080px;margin:0 auto;padding:16px 16px 120px}
+h1{font-size:32px;line-height:1.3;margin:8px 0 8px}h2{font-size:20px;margin:0 0 4px}
+.muted{color:var(--muted);font-size:14px}.small{font-size:12px;color:var(--muted)}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--ember);border-color:var(--ember);color:#0B1220}.btn.primary:hover{background:var(--ember2)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.hero{max-width:520px;margin:6vh auto 0}
+input,select{width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg)}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0 16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface2)}
+.chip.ok{border-color:var(--green);color:var(--green)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.tile{padding:10px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--border);text-align:center}
+.tile b{display:block;font-size:24px;line-height:1.2}.tile span{font-size:12px;color:var(--muted)}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:768px){.grid{grid-template-columns:1fr 1fr}}@media(min-width:1100px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.member{border-width:2px}
+.member .top{display:flex;gap:12px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--surface2);flex:none}
+.badge{margin-left:auto;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#0B1220;white-space:nowrap}
+.red{background:var(--red)}.amber{background:var(--amber)}.green{background:var(--green)}.gray{background:var(--gray);color:#fff}
+.b-red{border-color:var(--red)}.b-amber{border-color:var(--amber)}.b-green{border-color:var(--green)}.b-gray{border-color:var(--border)}
+.pulse{animation:p 1.6s infinite}@keyframes p{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.reason{margin:10px 0 4px}.events{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--border);list-style:none}
+.events li{font-size:13px;color:var(--muted);line-height:1.6}.events b{color:var(--text);font-weight:600;margin-right:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.invite{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px dashed var(--border);display:grid;gap:8px;justify-items:start}
+.qr{background:#fff;padding:8px;border-radius:8px;line-height:0}
+.link{word-break:break-all;font-size:12px;color:var(--muted)}
+.banner{border:2px solid var(--red);background:#2a1118;border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.warn{border:1px solid var(--amber);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+#demoBtn{position:fixed;left:12px;bottom:12px;z-index:9;min-height:44px}
+#demo{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:16px 16px 68px;background:var(--surface);border-top:1px solid var(--border);display:none}
+#demo.open{display:block}#demo .inner{max-width:1080px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--border);padding:8px 16px;border-radius:12px;display:none;z-index:20}
+.foot{margin-top:24px;font-size:13px;color:var(--muted)}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🌙 <span>सोने से पहले</span></div><div id="hdr"></div></header>
+<main id="main"></main>
+<div id="toast" role="status"></div>
+<button class="btn" id="demoBtn" hidden>▶ Demo</button>
+<div id="demo"><div class="inner">
+  <span class="muted">तापमान</span><input id="tempRange" type="range" min="-2" max="15" value="4" style="width:140px;min-height:auto"><b id="tempVal">4°C</b>
+  <button class="btn sm" data-t="1">लागू करें</button>
+  <button class="btn sm" data-j="evening">शाम का चेक-इन भेजें</button>
+  <button class="btn sm" data-j="morning">सुबह 7:30</button>
+  <button class="btn sm" data-j="0830">8:30 — कोई जवाब नहीं</button>
+  <button class="btn sm" data-j="0930">9:30 — कोई जवाब नहीं</button>
+  <button class="btn sm" data-r="1">रीसेट</button>
+  <span class="small" id="clockInfo"></span>
+</div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let owner = localStorage.getItem("owner_id");
+let data = null, openInvites = new Set(), built = false;
+
+const BADGE = {
+  EMERGENCY:["🆘 आपातकाल","red pulse","b-red"], ESCALATED:["🔴 अब भी पुष्टि नहीं","red pulse","b-red"],
+  RED:["🔴 खतरा","red pulse","b-red"], MORNING_MISSED:["🟠 सुबह पुष्टि नहीं","amber","b-amber"],
+  AMBER:["🟡 सावधानी","amber","b-amber"], AWAITING:["⏳ जवाब का इंतज़ार","gray","b-gray"],
+  ACTION_DONE:["🟢 सावधानी ली गई","green","b-green"], GREEN:["🟢 सुरक्षित","green","b-green"],
+  MORNING_OK:["☀️ सुबह सब ठीक","green","b-green"], IDLE:["🌤 आज चेक-इन नहीं","gray","b-gray"],
+  PENDING:["🔗 जुड़ना बाकी","gray","b-gray"]
+};
+const URGENT = ["EMERGENCY","ESCALATED","RED"];
+
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3500)}
+async function api(path, body, method){
+  const r = await fetch(path, body!==undefined ? {method:method||"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)} : {});
+  if(!r.ok){let m="त्रुटि";try{m=(await r.json()).detail||m}catch(e){}throw new Error(m)}
+  return r.json();
+}
+
+function renderLogin(){
+  $("#hdr").innerHTML=""; $("#demoBtn").hidden=true;
+  $("#main").innerHTML = `<section class="hero card">
+    <h1>ठंडी रात में एक छोटा सवाल, ताकि सुबह सब साथ हों।</h1>
+    <p class="muted">आप शहर में हैं, परिवार गाँव में। सोने से पहले हम उनसे पूछते हैं — और ख़तरा हो तो आपको तुरंत बताते हैं।</p>
+    <label for="nm">आपका नाम</label><input id="nm" autocomplete="name" placeholder="जैसे: राहुल">
+    <div class="row"><button class="btn primary" id="go">शुरू करें</button></div>
+    <p class="foot">⚠️ यह गैस डिटेक्टर नहीं है। यह सोने से पहले ख़तरनाक फ़ैसले को रोकने में मदद करता है। आपात स्थिति में 112 / 108 पर कॉल करें।</p>
+    <p class="small">आधार: AIIMS दिल्ली अध्ययन — 56 जानलेवा CO मामले, 95% सर्दियों में (Kumar et al., J Family Med Prim Care, 2024).</p>
+  </section>`;
+  $("#go").onclick = async () => {
+    try{ const r = await api("/api/login",{name:$("#nm").value}); owner=r.owner_id; localStorage.setItem("owner_id",owner); built=false; start(); }
+    catch(e){ toast("कृपया अपना नाम लिखें (कम से कम 2 अक्षर)") }
+  };
+  $("#nm").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
+}
+
+function buildShell(){
+  $("#main").innerHTML = `<div id="warn"></div><div class="bar"><div><h2>आज की रात</h2><span class="muted" id="sub"></span></div><div id="tg"></div></div>
+  <div id="banners"></div><div class="tiles" id="tiles"></div><div class="grid" id="grid"></div>
+  <section class="card" style="margin-top:16px"><h2>परिवार का सदस्य जोड़ें</h2>
+    <label for="mn">नाम</label><input id="mn" placeholder="जैसे: माँ">
+    <label for="mr">रिश्ता</label><select id="mr"><option>माँ</option><option>पिताजी</option><option>दादी</option><option>दादाजी</option><option>भाई/बहन</option><option>अन्य</option></select>
+    <label for="mc">शहर / गाँव</label><input id="mc" placeholder="जैसे: लखनऊ">
+    <label for="mp">फ़ोन (वैकल्पिक — सिर्फ़ ‘कॉल करें’ के लिए)</label><input id="mp" inputmode="tel" placeholder="9876543210">
+    <label for="ml">भाषा</label><select id="ml"><option value="hi">हिंदी</option><option value="en">English</option></select>
+    <div class="row"><button class="btn primary" id="addm">जोड़ें और लिंक बनाएँ</button></div>
+  </section>
+  <p class="foot">⚠️ यह गैस डिटेक्टर नहीं है। आपात स्थिति में 112 / 108 पर कॉल करें।</p>`;
+  $("#addm").onclick = async () => {
+    try{
+      const m = await api("/api/members",{owner_id:owner,name:$("#mn").value,relation:$("#mr").value,city:$("#mc").value,phone:$("#mp").value,lang:$("#ml").value});
+      openInvites.add(m.id); ["mn","mc","mp"].forEach(i=>$("#"+i).value="");
+      toast(m.city_found ? "सदस्य जुड़ गया — लिंक नीचे कार्ड में है" : "शहर नहीं मिला — तापमान की जाँच काम नहीं करेगी"); refresh();
+    }catch(e){ toast("नाम और शहर भरें") }
+  };
+  $("#demoBtn").hidden=false; built=true;
+}
+
+function card(m){
+  const [label,cls,bcls] = BADGE[m.status] || BADGE.IDLE;
+  const ev = (m.events||[]).slice(-4).map(e=>`<li><b>${esc(e.t)}</b>${esc(e.text)}</li>`).join("");
+  const inv = m.invite_url ? `<div class="row"><button class="btn sm primary" data-inv="${m.id}">Telegram पर जोड़ें</button></div>` : "";
+  const invBox = (m.invite_url && openInvites.has(m.id)) ? `<div class="invite"><b>${esc(m.name)} के फ़ोन पर यह लिंक खोलें</b>
+     <div class="qr" id="qr-${m.id}"></div><div class="link">${esc(m.invite_url)}</div>
+     <div class="row"><button class="btn sm" data-copy="${esc(m.invite_url)}">लिंक कॉपी करें</button>
+     <a class="btn sm" style="display:inline-grid;place-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m.invite_url)}">WhatsApp पर भेजें</a></div>
+     <span class="small">उन्हें बस ‘ठीक है, जोड़ें’ दबाना है।</span></div>` : "";
+  const call = (m.phone && URGENT.concat(["MORNING_MISSED","AMBER"]).includes(m.status)) ? `<a class="btn sm primary" style="display:inline-grid;place-items:center;text-decoration:none" href="tel:${esc(m.phone)}">📞 कॉल करें</a>` : "";
+  return `<article class="card member ${bcls}">
+    <div class="top"><div class="avatar">${esc((m.name||"?").trim().charAt(0))}</div>
+    <div><b>${esc(m.name)}</b><div class="muted">${esc(m.relation)} · ${esc(m.city)}</div></div>
+    <span class="badge ${cls}">${label}</span></div>
+    ${m.reason?`<div class="reason">${esc(m.reason)}</div>`:""}
+    ${m.temp!=null?`<div class="small">रात का तापमान: ${Math.round(m.temp)}°C</div>`:""}
+    ${m.explanation?`<div class="reason"><div class="small">${m.explanation.live_ai?"✨ AI ने लिखा (Strands Agents)":"📄 टेम्पलेट (AI बंद)"}</div><div>${esc(m.explanation.summary)}</div><div class="muted">💬 क्या कहें: ${esc(m.explanation.call_script)}</div></div>`:""}
+    <div class="row">${call}${m.phone?`<span class="small" style="align-self:center">📞 ${esc(m.phone)}</span>`:""}</div>
+    ${inv}${invBox}${ev?`<ul class="events">${ev}</ul>`:""}</article>`;
+}
+
+function render(){
+  if(!data) return;
+  const d = data, ms = d.members;
+  $("#warn").innerHTML = d.telegram_ready ? "" : `<div class="warn">⚠️ TELEGRAM_BOT_TOKEN सेट नहीं है — बॉट के संदेश सिर्फ़ टर्मिनल में दिखेंगे (डेवलपमेंट मोड)।</div>`;
+  $("#sub").textContent = `नमस्ते ${d.owner.name}`;
+  $("#tg").innerHTML = d.owner.telegram_linked ? `<span class="chip ok">✅ आपका Telegram जुड़ा है</span>`
+    : `<a class="btn primary sm" style="display:inline-grid;place-items:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(d.owner.telegram_url)}">अलर्ट के लिए Telegram जोड़ें</a>`;
+  $("#hdr").innerHTML = `<button class="btn sm" id="out">बाहर निकलें</button>`;
+  $("#out").onclick = () => { localStorage.removeItem("owner_id"); owner=null; built=false; start(); };
+  const c = k => ms.filter(m => (k==="red"?["RED","EMERGENCY","ESCALATED"]:k==="amber"?["AMBER","MORNING_MISSED"]:k==="green"?["GREEN","ACTION_DONE","MORNING_OK"]:["AWAITING"]).includes(m.status)).length;
+  $("#tiles").innerHTML = [["खतरा",c("red"),"var(--red)"],["सावधानी",c("amber"),"var(--amber)"],["सुरक्षित",c("green"),"var(--green)"],["इंतज़ार",c("wait"),"var(--gray)"]]
+    .map(([l,n,col])=>`<div class="tile" style="border-top:3px solid ${col}"><b>${n}</b><span>${l}</span></div>`).join("");
+  $("#banners").innerHTML = ms.filter(m=>URGENT.includes(m.status)).slice(0,2).map(m=>
+    `<div class="banner" role="alert"><b>🚨 ${esc(m.name)} के कमरे में ख़तरा — अभी फ़ोन करें</b>${m.phone?` <a style="color:var(--ember)" href="tel:${esc(m.phone)}">📞 ${esc(m.phone)}</a>`:""}<div class="muted">${esc(m.reason)}</div></div>`).join("");
+  $("#grid").innerHTML = ms.length ? ms.map(card).join("") : `<div class="card"><b>अभी कोई सदस्य नहीं जुड़ा</b><div class="muted">नीचे फ़ॉर्म से पहला सदस्य जोड़ें।</div></div>`;
+  ms.forEach(m => { if(m.invite_url && openInvites.has(m.id)){ const q=$("#qr-"+m.id); if(q && !q.firstChild && window.QRCode) new QRCode(q,{text:m.invite_url,width:150,height:150}); } });
+  $("#clockInfo").textContent = d.demo.clock ? `⏱ डेमो घड़ी: ${d.demo.clock}` : "";
+  $("#grid").querySelectorAll("[data-inv]").forEach(b=>b.onclick=()=>{const id=b.dataset.inv; openInvites.has(id)?openInvites.delete(id):openInvites.add(id); render()});
+  $("#grid").querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>toast("लिंक कॉपी हुआ"))});
+}
+
+async function refresh(){
+  if(!owner) return;
+  try{ data = await api("/api/dashboard?owner_id="+owner); render(); }
+  catch(e){ if(String(e.message).includes("owner")){ localStorage.removeItem("owner_id"); owner=null; start(); } }
+}
+
+function start(){
+  if(!owner){ renderLogin(); return; }
+  if(!built) buildShell();
+  refresh();
+}
+setInterval(()=>{ if(!document.hidden && owner) refresh(); }, 3000);
+
+$("#demoBtn").onclick = () => $("#demo").classList.toggle("open");
+$("#tempRange").oninput = e => $("#tempVal").textContent = e.target.value + "°C";
+$("#demo").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  try{
+    if(b.dataset.t){ await api("/api/demo/set-temp",{temp:+$("#tempRange").value}); toast("तापमान सेट: "+$("#tempRange").value+"°C"); }
+    if(b.dataset.j){ await api("/api/demo/jump",{owner_id:owner,when:b.dataset.j}); toast("चल गया"); }
+    if(b.dataset.r){ if(confirm("सब रीसेट करें?")){ await api("/api/demo/reset",{owner_id:owner}); toast("रीसेट हो गया"); } }
+    refresh();
+  }catch(err){ toast(err.message) }
+});
+start();
+</script>
+</body>
+</html>
