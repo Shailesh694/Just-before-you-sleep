@@ -1,0 +1,8 @@
+# Amazon's own "DynamoDB Local" - real DynamoDB API on your laptop, no AWS account needed.
+# Start:  docker compose up -d      Stop:  docker compose down
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+    ports:
+      - "8000:8000"
