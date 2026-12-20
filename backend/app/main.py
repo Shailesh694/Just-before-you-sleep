@@ -184,7 +184,7 @@ def login(b: LoginIn):
 def add_member(b: MemberIn):
     with LOCK:
         store = get_store()
-        _owner(store, b.owner_id)
+        owner = _owner(store, b.owner_id)
         if len(b.name.strip()) < 1 or len(b.city.strip()) < 2:
             raise HTTPException(400, "name and city are required")
         geo = weather.geocode(b.city.strip())
@@ -194,6 +194,8 @@ def add_member(b: MemberIn):
              "lon": (geo or {}).get("lon"), "phone": b.phone.strip(), "lang": b.lang if b.lang in ("hi", "en") else "hi",
              "checkin_time": "20:30", "chat_id": None, "status": "PENDING"}
         store.put("members", mid, m)
+        owner["lang"] = m["lang"]          # owner alerts follow the language you pick
+        store.put("users", b.owner_id, owner)
     return {**m, "invite_url": _invite_url(mid), "city_found": bool(geo)}
 
 
